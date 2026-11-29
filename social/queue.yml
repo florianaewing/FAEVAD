@@ -291,12 +291,17 @@
 
 - catalog_number: 19
   id: scaling
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-11-28'
+  caption: '#19 Scaling'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DgS9KGuo4qo/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631469884949'
+    x: 'published: https://x.com/2105781742431092736/status/2126722795694436641'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n3fijom4kl2x'
+    mastodon: 'published: https://mastodon.art/@faevad/117695368695992962'
+    threads: 'published: https://www.threads.com/@faevad01/post/DgSvbEPGiW4'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122120790981508246'
 
 - catalog_number: 20
   id: sky-goddess-one
