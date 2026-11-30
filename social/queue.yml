@@ -305,12 +305,17 @@
 
 - catalog_number: 20
   id: sky-goddess-one
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-11-29'
+  caption: '#20 Sky Goddess One'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DgVh82nIyFo/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631469968876'
+    x: 'published: https://x.com/2105781742431092736/status/2127085189121626269'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n3hyylntu224'
+    mastodon: 'published: https://mastodon.art/@faevad/117701030945987524'
+    threads: 'published: https://www.threads.com/@faevad01/post/DgVUN5RGno4'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122121019953508246'
 
 - catalog_number: 21
   id: stories
