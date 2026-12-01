@@ -9,10 +9,17 @@
 # file. Treat these as starting points -- once the bot's weekly stats come
 # in, move each time toward whatever actually works for FAEVAD.
 
-# Days the bot asks for a caption and posts. On other days it stays quiet
+# Days the bot posts. On other days it stays quiet
 # (comment alerts, stats and the Sunday summary still run). Mondays and
 # Tuesdays are off -- people are preoccupied at the start of the week.
 post_days: [wednesday, thursday, friday, saturday, sunday]
+
+# Caption for the artist's own pieces, filled in automatically -- no more
+# morning Telegram prompt ({number} is the queue's catalog_number, {title}
+# the piece's title in _data/artwork.yml). To use a hand-written caption for
+# one piece instead (a holiday post, say), put it in that piece's `caption:`
+# in social/queue.yml before its day comes up.
+caption: "#{number} {title}"
 
 # Goblin Tales Fridays: on this day the bot posts the next of Sam Thwaits'
 # comics instead of one of the artist's pieces, with this caption filled in

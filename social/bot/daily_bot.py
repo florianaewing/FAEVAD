@@ -4,11 +4,11 @@
 Runs as a long-lived local process. On each posting day (post_days in
 social/strategy.yml) at DAILY_SEND_HOUR:MINUTE it
 finds the next un-posted piece in social/queue.yml (lowest catalog_number
-with posted: false), and messages the artist on Telegram asking for that
-day's caption. Whatever the artist replies with is used verbatim as the
-caption -- this bot never drafts or edits post text.
+with posted: false) and captions it automatically from the template in
+social/strategy.yml ("#<catalog number> <title>"), unless that queue entry
+already has a hand-written caption. The bot never drafts post text itself.
 
-Once a caption reply arrives, each platform posts at its own best time of
+Each platform then posts at its own best time of
 day, per social/strategy.yml: Instagram, Pinterest and X via Buffer, and
 Bluesky, Mastodon, Threads and the Facebook Page directly -- each optional
 platform only once its credentials are configured. strategy.py adds the
@@ -16,8 +16,7 @@ piece link and hashtags under the caption per platform. A failed platform
 sends a bug report right away, on Telegram and as a GitHub issue; once all have posted, the results
 go into social/queue.yml, get committed + pushed, and a summary is sent.
 
-On the Goblin Tales day (Fridays, see goblintales.py) there's no caption to
-ask for: the bot posts the next of Sam Thwaits' comics with an automatic
+On the Goblin Tales day (Fridays, see goblintales.py) the bot posts the next of Sam Thwaits' comics with an automatic
 caption and just sends a heads-up.
 
 After posting, the bot forwards new comments from the direct platforms for
@@ -47,7 +46,7 @@ import yaml
 from dotenv import load_dotenv
 from telegram import Update
 from telegram.error import NetworkError
-from telegram.ext import Application, ContextTypes, MessageHandler, filters
+from telegram.ext import Application, ContextTypes
 
 import competitions
 import goblintales
@@ -86,11 +85,8 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 
 cfg = load_config()
 
-# The catalog_number currently awaiting a caption reply, if any, is kept on
-# disk so a restart between the morning prompt and the reply doesn't lose it.
-# A message from the artist only counts as a caption while this is set --
-# unsolicited messages are ignored rather than accidentally consumed. Lives
-# outside the repo since it's local runtime state, not something to commit.
+# The day's posting schedule is kept on disk so a restart doesn't lose it.
+# Lives outside the repo since it's local runtime state, not something to commit.
 STATE_PATH = Path.home() / ".local" / "state" / "faevad-social-bot" / "state.json"
 
 # After handing posts to Buffer, poll until each is published or failed.
@@ -208,16 +204,6 @@ def save_state(state: dict) -> None:
     tmp_path.replace(STATE_PATH)
 
 
-def load_pending_catalog_number() -> int | None:
-    return load_state().get("awaiting_catalog_number")
-
-
-def save_pending_catalog_number(catalog_number: int | None) -> None:
-    state = load_state()
-    state["awaiting_catalog_number"] = catalog_number
-    save_state(state)
-
-
 def load_artwork() -> dict:
     with open(ARTWORK_PATH) as f:
         return yaml.safe_load(f)
@@ -277,29 +263,28 @@ async def send_daily_prompt(context: ContextTypes.DEFAULT_TYPE) -> None:
         log.error("queue entry %s has no matching artwork.yml piece", entry["id"])
         return
 
-    piece_url = f"{SITE_BASE_URL}/piece-{entry['id']}.html"
-    await context.bot.send_message(
-        chat_id=cfg.telegram_chat_id,
-        text=(
-            f"Day's piece (#{entry['catalog_number']}): {piece['title']}\n"
-            f"{piece_url}\n\n"
-            f"Reply with today's caption to post it."
-            + (
-                ""
-                if piece.get("alt")
-                else "\n\n⚠️ This piece has no alt text yet -- add it to "
-                "_data/artwork.yml before replying, or the post goes out without it."
-            )
-            + (
-                ""
-                if image_ready_for_instagram(piece)
-                else "\n\n⚠️ This piece needs a matted Instagram copy -- run "
-                "social/bot/instagram_images.py and push, or Instagram will fail."
-            )
-        ),
+    # A caption already written into queue.yml wins; otherwise the automatic one.
+    caption = entry.get("caption") or plan["caption"].format(
+        number=entry["catalog_number"], title=piece["title"]
     )
-    save_pending_catalog_number(entry["catalog_number"])
-    log.info("sent daily prompt for catalog #%s (%s)", entry["catalog_number"], entry["id"])
+    now = dt.datetime.now(DAILY_SEND_TZ)
+    async with schedule_lock:
+        schedule_posts(context.job_queue, now, {"catalog_number": entry["catalog_number"], "caption": caption})
+    log.info("scheduled catalog #%s (%s): %r", entry["catalog_number"], entry["id"], caption)
+
+    # Quiet unless something will go wrong; the summary comes once it's all out.
+    warnings = []
+    if not piece.get("alt"):
+        warnings.append("⚠️ It has no alt text yet -- add it to _data/artwork.yml "
+                        "before the posts go out, or they go out without it.")
+    if not image_ready_for_instagram(piece):
+        warnings.append("⚠️ It needs a matted Instagram copy -- run "
+                        "social/bot/instagram_images.py and push, or Instagram will fail.")
+    if warnings:
+        await context.bot.send_message(
+            chat_id=cfg.telegram_chat_id,
+            text=f"Today's post: {caption}\n\n" + "\n\n".join(warnings),
+        )
 
 
 DIRECT_PLATFORMS = ("bluesky", "mastodon", "threads", "facebook")
@@ -663,9 +648,6 @@ async def start_goblintales_day(context: ContextTypes.DEFAULT_TYPE, today: dt.da
         )
 
     caption = goblintales.caption(strategy.load_strategy()["goblintales"]["caption"], comic)
-    # A late reply to an earlier day's prompt would replace today's schedule;
-    # that piece gets asked for again on the next regular day instead.
-    save_pending_catalog_number(None)
     now = dt.datetime.now(DAILY_SEND_TZ)
     async with schedule_lock:
         due = schedule_posts(context.job_queue, now, {"goblintales": comic.number, "caption": caption})
@@ -698,27 +680,6 @@ async def finish_goblintales_day(context: ContextTypes.DEFAULT_TYPE, schedule: d
         log.exception("git commit/push of social/goblintales.yml failed")
         report += "\n❌ git: goblintales.yml saved locally but not pushed -- check the bot's log"
     await context.bot.send_message(chat_id=cfg.telegram_chat_id, text=report)
-
-
-async def handle_caption_reply(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    if update.effective_chat.id != cfg.telegram_chat_id:
-        return
-    pending_number = load_pending_catalog_number()
-    if pending_number is None:
-        return
-    # Clear before scheduling, so a second message can't schedule the same
-    # piece twice.
-    save_pending_catalog_number(None)
-
-    now = dt.datetime.now(DAILY_SEND_TZ)
-    async with schedule_lock:
-        due = schedule_posts(
-            context.job_queue, now, {"catalog_number": pending_number, "caption": update.message.text}
-        )
-    await update.message.reply_text(
-        "Got it. Posting schedule (Pacific):\n" + format_schedule(due, now)
-        + "\n\nI'll send a bug report right away if anything fails, and a summary once they're all out."
-    )
 
 
 async def resume_schedule(application: Application) -> None:
@@ -981,9 +942,6 @@ async def announce_recovery(application: Application) -> None:
 def main() -> None:
     application = (
         Application.builder().token(cfg.telegram_bot_token).post_init(resume_schedule).build()
-    )
-    application.add_handler(
-        MessageHandler(filters.TEXT & ~filters.COMMAND, handle_caption_reply)
     )
     application.add_error_handler(report_crash)
     jobs = application.job_queue
