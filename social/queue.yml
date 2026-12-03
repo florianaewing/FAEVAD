@@ -459,12 +459,17 @@
 
 - catalog_number: 32
   id: cathedral-vault
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-02'
+  caption: '#32 Cathedral Vault'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DgdQVjdiRQu/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631470186386'
+    x: 'published: https://twitter.com/FAEVAD/status/2128172353519485385'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n3pkfear3w2k'
+    mastodon: 'published: https://mastodon.art/@faevad/117718017826886814'
+    threads: 'published: https://www.threads.com/@faevad01/post/DgdCmimGh_q'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122121692391508246'
 
 - catalog_number: 33
   id: crossover-1
