@@ -319,12 +319,17 @@
 
 - catalog_number: 21
   id: stories
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-03'
+  caption: '#21 Stories'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/Dgf1Ia_IybD/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631470258986'
+    x: 'published: https://x.com/2105781742431092736/status/2128534737127969221'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n3s2uburuh2a'
+    mastodon: 'published: https://mastodon.art/@faevad/117723680160572470'
+    threads: 'published: https://www.threads.com/@faevad01/post/DgfnZjXmgRq'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122121933399508246'
 
 - catalog_number: 22
   id: urban-mood
