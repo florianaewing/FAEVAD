@@ -333,12 +333,17 @@
 
 - catalog_number: 22
   id: urban-mood
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-05'
+  caption: '#22 Urban Mood'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/Dgk-uTImmgp/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631470417104'
+    x: 'published: https://x.com/2105781742431092736/status/2129259512909402430'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n3x3s4hfvt2p'
+    mastodon: 'published: https://mastodon.art/@faevad/117735004757128441'
+    threads: 'published: https://www.threads.com/@faevad01/post/Dgkw_KZGl8D'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122122373799508246'
 
 - catalog_number: 23
   id: bedtime
