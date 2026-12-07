@@ -347,12 +347,17 @@
 
 - catalog_number: 23
   id: bedtime
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-06'
+  caption: '#23 Bedtime'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DgnjhAdGh-b/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631470499353'
+    x: 'published: https://x.com/2105781742431092736/status/2129621909012640138'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n3zmazvdvb2e'
+    mastodon: 'published: https://mastodon.art/@faevad/117740667128008382'
+    threads: 'published: https://www.threads.com/@faevad01/post/DgnVyENGjUY'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122122607127508246'
 
 - catalog_number: 24
   id: abstract
