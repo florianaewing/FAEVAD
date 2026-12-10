@@ -488,12 +488,17 @@
 
 - catalog_number: 33
   id: crossover-1
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-10'
+  caption: '#33 Crossover 1'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/Dgx15ODlt7E/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631470772365'
+    x: 'published: https://x.com/2105781742431092736/status/2131099888951627968'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n4dkew7bx42s'
+    mastodon: 'published: https://mastodon.art/@faevad/117763524768085598'
+    threads: 'published: https://www.threads.com/@faevad01/post/Dgx15SiGfFy'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122123622135508246'
 
 - catalog_number: 34
   id: crossover-2
