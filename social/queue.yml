@@ -944,12 +944,17 @@
 - catalog_number: 81
   id: christmas-card-2024
   post_on: 2026-12-10
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-10'
+  caption: '#81 Christmas Card 2024'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/Dgx2scom30r/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631470801289'
+    x: 'published: https://x.com/2105781742431092736/status/2131071455009837447'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n4do4pd2c22d'
+    mastodon: 'published: https://mastodon.art/@faevad/117763316376783220'
+    threads: 'published: https://www.threads.com/@faevad01/post/Dgxo9hWGvo2'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122123601873508246'
 
 - catalog_number: 82
   id: bottles-and-bricks
