@@ -745,12 +745,17 @@
 
 - catalog_number: 61
   id: aphids
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-12'
+  caption: '#61 Aphids'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/Dg3ASRsI6vZ/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631470960069'
+    x: 'published: https://x.com/2105781742431092736/status/2131796229709254736'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n4ip2kxsbz22'
+    mastodon: 'published: https://mastodon.art/@faevad/117774641005063921'
+    threads: 'published: https://www.threads.com/@faevad01/post/Dg2yjS_mqIy'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122124098085508246'
 
 - catalog_number: 62
   id: ariel-likes-this-one
