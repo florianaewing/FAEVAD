@@ -759,12 +759,17 @@
 
 - catalog_number: 62
   id: ariel-likes-this-one
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-13'
+  caption: '#62 Ariel Likes This One'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/Dg5lFFulopd/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631471044045'
+    x: 'published: https://x.com/2105781742431092736/status/2132158614144012648'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n4l7ji4ank2h'
+    mastodon: 'published: https://mastodon.art/@faevad/117780303279408475'
+    threads: 'published: https://www.threads.com/@faevad01/post/Dg5XWNuGI9s'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122124353091508246'
 
 - catalog_number: 63
   id: entertainment-center
