@@ -778,12 +778,17 @@
 
 - catalog_number: 63
   id: entertainment-center
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-17'
+  caption: '#63 Entertainment Center'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DhD4Q9WGopV/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631471343924'
+    x: 'published: https://twitter.com/FAEVAD/status/2133608171335794983'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n4vbf5yuix2s'
+    mastodon: 'published: https://mastodon.art/@faevad/117802952520574653'
+    threads: 'published: https://www.threads.com/@faevad01/post/DhDqhtmGmr9'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122125327659508246'
 
 - catalog_number: 64
   id: halloween-one
