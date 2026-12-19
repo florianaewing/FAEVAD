@@ -122,3 +122,16 @@
     mastodon: 'published: https://mastodon.art/@faevad/117768978598982806'
     threads: 'published: https://www.threads.com/@faevad01/post/Dg0NwY6mpkZ'
     facebook: 'published: https://www.facebook.com/1374753972384803_122123853693508246'
+
+- number: 10
+  filename: Gobfeed10.jpg
+  title: THE GREAT PIE HEIST
+  post_date: '2026-12-18'
+  platforms:
+    instagram: 'published: https://www.instagram.com/p/DhGdDZkFEQ1/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631471422373'
+    x: 'published: https://x.com/2105781742431092736/status/2133970560472211920'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n4xru2y3sp2p'
+    mastodon: 'published: https://mastodon.art/@faevad/117808614844302933'
+    threads: 'published: https://www.threads.com/@faevad01/post/DhGPUg_mv0S'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122125548537508246'
