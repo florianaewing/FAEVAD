@@ -837,12 +837,17 @@
 
 - catalog_number: 67
   id: heart-in-a-jar
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-19'
+  caption: '#67 Heart in a Jar'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DhJB2VECRsS/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631471500331'
+    x: 'published: https://x.com/2105781742431092736/status/2134332945838006709'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n52ccyiw2u2n'
+    mastodon: 'published: https://mastodon.art/@faevad/117814277117265225'
+    threads: 'published: https://www.threads.com/@faevad01/post/DhI0He_mng6'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122125779627508246'
 
 - catalog_number: 68
   id: living-room-2
