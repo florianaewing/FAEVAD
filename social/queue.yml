@@ -851,12 +851,17 @@
 
 - catalog_number: 68
   id: living-room-2
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-20'
+  caption: '#68 Living Room 2'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DhLmpSJo1HA/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631471637628'
+    x: 'published: https://twitter.com/FAEVAD/status/2134695332395004238'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n54srwhtoh2o'
+    mastodon: 'published: https://mastodon.art/@faevad/117819939466298439'
+    threads: 'published: https://www.threads.com/@faevad01/post/DhLY6TTGo2b'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122126016495508246'
 
 - catalog_number: 69
   id: midday-nap
