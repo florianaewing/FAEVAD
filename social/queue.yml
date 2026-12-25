@@ -865,12 +865,17 @@
 
 - catalog_number: 69
   id: midday-nap
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-24'
+  caption: '#69 Midday Nap'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DhV50xUoCtI/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631471895026'
+    x: 'published: https://twitter.com/FAEVAD/status/2136144897396621659'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n5gunlxdol2d'
+    mastodon: 'published: https://mastodon.art/@faevad/117842588697669954'
+    threads: 'published: https://www.threads.com/@faevad01/post/DhVsFxNmvQp'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122126900211508246'
 
 - catalog_number: 70
   id: outskirts
