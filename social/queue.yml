@@ -879,12 +879,17 @@
 
 - catalog_number: 70
   id: outskirts
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-26'
+  caption: '#70 Outskirts'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DhbDa1PIFR_/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631472047709'
+    x: 'published: https://twitter.com/FAEVAD/status/2136869658221248734'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n5lvlh25cx26'
+    mastodon: 'published: https://mastodon.art/@faevad/117853913281411181'
+    threads: 'published: https://www.threads.com/@faevad01/post/Dha1rkOGiWT'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122127319503508246'
 
 - catalog_number: 71
   id: striation-one
