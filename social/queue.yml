@@ -893,12 +893,17 @@
 
 - catalog_number: 71
   id: striation-one
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-27'
+  caption: '#71 Striation One'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/DhdoNcDozwZ/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631472125498'
+    x: 'published: https://x.com/2105781742431092736/status/2137232057239540009'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n5og2eczjd2k'
+    mastodon: 'published: https://mastodon.art/@faevad/117859575607295736'
+    threads: 'published: https://www.threads.com/@faevad01/post/Dhdaea8GsXS'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122127514107508246'
 
 - catalog_number: 72
   id: striation-two
