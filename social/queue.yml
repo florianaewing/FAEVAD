@@ -912,12 +912,17 @@
 
 - catalog_number: 72
   id: striation-two
-  posted: false
-  post_date:
-  caption:
+  posted: true
+  post_date: '2026-12-31'
+  caption: '#72 Striation Two'
   platforms:
-    instagram:
-    pinterest:
+    instagram: 'published: https://www.instagram.com/p/Dhn7ZJhm03h/'
+    pinterest: 'published: https://www.pinterest.com/pin/1131177631472444697'
+    x: 'published: https://twitter.com/FAEVAD/status/2138681613659636116'
+    bluesky: 'published: https://bsky.app/profile/faevad.bsky.social/post/3n5yhw2duoc2a'
+    mastodon: 'published: https://mastodon.art/@faevad/117882224863723980'
+    threads: 'published: https://www.threads.com/@faevad01/post/Dhntp7Tm8Uo'
+    facebook: 'published: https://www.facebook.com/1374753972384803_122128326513508246'
 
 - catalog_number: 73
   id: striation-three
